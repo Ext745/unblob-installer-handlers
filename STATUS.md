@@ -15,7 +15,7 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 - Boards prove where the firmware test files came from: RP2040, ESP32-S3 and classic ESP32 on 2026-10-24.
 
 ## Implemented, not hardware-tested
-- Handler order with #1255 merged: TC-PE-05 and TC-PE-06 not done.
+- Handler order with #1255 merged: TC-PE-05 and TC-PE-06 not done. Against the PR's current head (849a8b0e) both XPASS(strict) in an ad-hoc dev-container run (2026-11-25): `pe` no longer claims PEs without an NSIS or UPX payload. Not a `full.yml` record.
 
 ## Known broken / limitations
 - The internal releases' sdists, v0.1.0 to v0.2.0, contain the internal records and the two board MACs. They stay internal; the public copy's releases carry only the wheels. Never attach them anywhere public.
@@ -27,8 +27,11 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 
 ## Next steps
 1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008).
+2. Post the #1255 reply (`docs/Method/project/upstream/pr1255-reply-draft.md`, simpler wording approved by the human 2026-11-25) once the human says to.
+3. When #1255 merges: the built-in `pe` takes NSIS installers before this plugin's `nsis` handler, which only carries #1255's NSIS code until then. Retire `nsis` or redocument it, remove TC-PE-05/06's xfail, and move `/opt/pr1255` off the pin (FSD §13b, §15).
 
 ## Session log
+- 2026-11-25 (late): **#1255 upstream response.** qkaiser squashed and reviewed the PR (2026-11-23); jcrussell addressed the review and asked for another look (2026-11-24). Head is now 849a8b0e: `pe` claims only PEs with an NSIS or UPX payload and documents Inno/Burn as not claimed. Re-ran the #1255 tests against 849a8b0e in the dev container (`/opt/pr1255` pin unchanged, temporary pytest override): TC-PE-05 6/6 and TC-PE-06 XPASS(strict), TC-NSIS-01 3/3, TC-PE-01/04, TC-INNO-04, TC-PKG-03/04 pass. UPX untested. Reply draft updated (`docs/Method/project/upstream/pr1255-reply-draft.md`) with simpler wording the human approved; not posted. Not recorded in the test plan (not a `full.yml` run). By: agent: Claude Opus 5.5 via Claude Code
 - 2026-11-25 (end of session):
   - **Allowlist:** also copied to Tvheadend_analog (PR #2, merged f4f7751), the only other public repo with the kit.
   - **Git identity:** the global `user.email` is now the GitHub noreply address. `sendemail.from` and a local `user.email` in hvr1950-fm and asm_unpack keep kernel patches on the real address.
