@@ -2,7 +2,7 @@
 
 > `docs/Functionality/`, `docs/Method/`, `testing/` and `PLAN.md` are kept in the project's internal repository and are not in the public one. References to them here, and FSD section and requirement IDs, point there.
 
-**Updated:** 2026-11-25 · **Maturity:** `experimental` · **Visibility:** internal repo private; public copy `Ext745/unblob-installer-handlers` public since 2026-11-25
+**Updated:** 2026-12-04 · **Maturity:** `experimental` · **Visibility:** internal repo private; public copy `Ext745/unblob-installer-handlers` public since 2026-11-25
 
 ## Summary
 v0.2.1 is released (2026-11-25; no handler changes since v0.2.0), with sixteen handlers: eight for MCU firmware containers and eight for Windows installers. 223 of 226 planned tests are recorded as passing. The other 3 are FSD Phase 5 (upstream, after shipment) and don't limit the shipped plugin: TC-PE-05/06 guard a future case (if unblob PR #1255 merges, its built-in `pe` handler would run before this plugin's). TC-CON-07 waits only for the next `full.yml` record: upstream PRs became optional in FSD 0.27.0, and it now passes when each handler has a PR link or is marked "not offered".
@@ -27,10 +27,11 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 
 ## Next steps
 1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008).
-2. #1255 reply posted 2026-11-25 (comment 7169657481). Watch for qkaiser's merge decision.
+2. #1255: waiting for the merge. The human will report activity on it; the agent doesn't poll it. Internal `main` commits 285c87e, b2790a9 and this one stay unpushed until it merges, then go out with step 3.
 3. When #1255 merges: the built-in `pe` takes NSIS installers before this plugin's `nsis` handler, which only carries #1255's NSIS code until then. Retire `nsis` or redocument it, remove TC-PE-05/06's xfail, and move `/opt/pr1255` off the pin (FSD §13b, §15).
 
 ## Session log
+- 2026-12-04: **#1255 check.** No new comments or reviews since 7169657481. qkaiser rebased the PR onto upstream `main` and force-pushed it at 14:25Z (head `e4e6e147`; commits `bfb256d0` feature + `e4e6e147` hardening, both authored by jcrussell 2026-11-23). The five `pe/*.py` handler files are byte-identical to `849a8b0e`, so the 2026-11-25 re-test still applies. Still open, merge state blocked, no CI on the new head yet. Human decided to hold the unpushed commits until it merges. Nothing re-run; no code or test-plan changes. By: agent: Claude Opus 5.5 via Claude Code
 - 2026-11-25 (late): **#1255 upstream response.** qkaiser squashed and reviewed the PR (2026-11-23); jcrussell addressed the review and asked for another look (2026-11-24). Head is now 849a8b0e: `pe` claims only PEs with an NSIS or UPX payload and documents Inno/Burn as not claimed. Re-ran the #1255 tests against 849a8b0e in the dev container (`/opt/pr1255` pin unchanged, temporary pytest override): TC-PE-05 6/6 and TC-PE-06 XPASS(strict), TC-NSIS-01 3/3, TC-PE-01/04, TC-INNO-04, TC-PKG-03/04 pass. UPX untested. Reply draft updated (`docs/Method/project/upstream/pr1255-reply-draft.md`) with simpler wording the human approved; posted as comment 7169657481. Not recorded in the test plan (not a `full.yml` run). By: agent: Claude Opus 5.5 via Claude Code
 - 2026-11-25 (end of session):
   - **Allowlist:** also copied to Tvheadend_analog (PR #2, merged f4f7751), the only other public repo with the kit.
