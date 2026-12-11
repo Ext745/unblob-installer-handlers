@@ -5,7 +5,7 @@
 **Updated:** 2026-12-11 · **Maturity:** `experimental` · **Visibility:** internal repo private; public copy `Ext745/unblob-installer-handlers` public since 2026-11-25
 
 ## Summary
-v0.2.1 is released (2026-11-25; no handler changes since v0.2.0), with sixteen handlers: eight for MCU firmware containers and eight for Windows installers. 223 of 226 planned tests are recorded as passing. The other 3 are FSD Phase 5 (upstream, after shipment) and don't limit the shipped plugin: TC-PE-05/06 check the handler order with unblob PR #1255 built in. #1255 merged on 2026-12-11, and both now pass in the dev container against the merge commit; that isn't a `full.yml` record yet. TC-CON-07 waits only for the next `full.yml` record: upstream PRs became optional in FSD 0.27.0, and it now passes when each handler has a PR link or is marked "not offered".
+v0.2.1 is released (2026-11-25; no handler changes since v0.2.0), with sixteen handlers: eight for MCU firmware containers and eight for Windows installers. All 226 planned tests are recorded as passing: full suite 48898954202 at 1732e26 (460 passed, nothing skipped or xfailed). This includes TC-PE-05/06, which check the handler order with unblob PR #1255 (merged 2026-12-11) built in, and TC-CON-07. The `installshield` change from the #1689 review is in `main` but not yet in a release.
 
 ## Verified on real hardware
 A host-side plugin, so "real" here means real files on the project's runner. See `TESTING.md`.
@@ -15,7 +15,7 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 - Boards prove where the firmware test files came from: RP2040, ESP32-S3 and classic ESP32 on 2026-10-24.
 
 ## Implemented, not hardware-tested
-- Handler order with #1255 merged: the xfail markers are gone from TC-PE-05 and TC-PE-06, and both pass in the dev container against merge commit `04c6de32` (2026-12-11). Not a `full.yml` record; the plan still says `not done`.
+- `installshield` after the #1689 review (3fb0aba): full suite green on the runner, real-file tests included; not reinstalled or bench-checked on the bench PC, not released.
 
 ## Known broken / limitations
 - The internal releases' sdists, v0.1.0 to v0.2.0, contain the internal records and the two board MACs. They stay internal; the public copy's releases carry only the wheels. Never attach them anywhere public.
@@ -27,11 +27,18 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 
 ## Next steps
 1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008). unblob 26.11.26 (2026-11-27) is out, and it doesn't contain #1255.
-2. **SAFETY REVIEW NEEDED:** the `installshield` change parses hostile input (§18, decision 0009). It needs the human's review, then `full.yml` evidence, and a TC-CON-12 addendum for the TC-ISC-06 test change, which the human signs.
-3. #1255 step 3 done (2026-12-11, uncommitted evidence): `/opt/pr1255` repinned to the merge commit; the dev container was updated in place to match the Dockerfile (old copy at `/opt/pr1255.6e799adc.bak`), so the image still needs a rebuild to match. TC-PE-05/06 un-xfailed; `nsis` kept and redocumented (FSD 0.29.0, README, user manual). Needs a `full.yml` record and a TC-CON-12 addendum for the changed tests. Push the held commits with it.
+2. Rebuild the dev container image: `/opt/pr1255` at #1255's merge commit exists only in the running container (updated in place; old copy `/opt/pr1255.6e799adc.bak`). The Dockerfile already matches; a container recreated from the old image would run TC-PE-05/06 against the old pin.
+3. Decide whether to release the `installshield` change (v0.2.2), then bench-check it on the bench PC.
 4. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
 
 ## Session log
+- 2026-12-11 (night): **Evidence recorded.**
+  - Full suite 48898954202 at 1732e26: 460 passed, 0 skipped/xfailed; plan statuses recorded from its JUnit artifact, now 226/226 successful (TC-PE-05/06, TC-CON-07 newly successful).
+  - TC-CON-12 addendum V signed by Ext745 at e789fce (V1-V4 ok); this was also the human's SAFETY REVIEW of the `installshield` change (V1). Recorded in the plan (9a07fcc).
+  - Public copy synced with `make publish` at 1732e26 (public `main` ca24f44); needs another `make publish` for this commit.
+  - Found: this repo's runner runs inside the dev container, so `full.yml` uses the container's in-place `/opt/pr1255`.
+
+  Not tested on hardware (no bench-PC reinstall). By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-11: **Upstream news.**
   - **Merged:** #1255, on 2026-12-11.
   - **Closed unmerged:** #1687 (UF2) and #1688 (MCUboot), "already supported on our end". These now ship only in this plugin (README, PLAN.md, decision 0009).
