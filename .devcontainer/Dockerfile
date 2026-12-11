@@ -91,16 +91,26 @@ RUN curl -fsSL -o runner.tgz \
 
 COPY --from=innoextract /usr/local/bin/innoextract /usr/local/bin/innoextract
 
-# PR #1255's PE/NSIS handler (FSD §15, D-1) at a pinned head, as a plugin
-# package for tests: unblob -P /opt/pr1255. Its only code change upstream is
-# this module plus one registration line.
-ARG PR1255_REV=6e799adc62b548012faa912b13eb0eed455fb800
-ARG PR1255_PE_SHA256=afd8a7a76fa99347baf1bb67252f32832aa9f93b7a01f233d8e96c037fd98425
+# PR #1255's PE handler (FSD §15, D-1) as merged into unblob (merge commit
+# 04c6de32, 2026-12-11; no unblob release has it yet), as a plugin package
+# for tests: unblob -P /opt/pr1255. Upstream it is the package
+# handlers/executable/pe (five modules, absolute unblob imports) plus one
+# registration line; each module is checked against its SHA-256.
+ARG PR1255_REV=04c6de32e786c191094d298edd60bd81b4cb3409
+ARG PR1255_SHA256="\
+e14fd1e746d07512635f884f2613a51d16de094a86391b0467fc748e610f1409  _headers.py\n\
+cb86d4b28d520fac4af267701967bee2cb999140a140fcdbfed388e38ae24977  _nsis.py\n\
+3f58471b4ebd0a1ab846a68dc06ed41aa7b354ed0ba64d4a51b2fc2d4574c509  _payload.py\n\
+6938b440712128fe59b9722cfb77387635bf1e7ae864296140401a5094b77731  _upx.py\n\
+5640667e786d609d3608d51638b30e0daef26950c54cb893a0f3cb0ce0671999  pe.py"
 COPY pr1255/__init__.py /opt/pr1255/unblob_pr1255/__init__.py
-RUN curl -fsSL -o /opt/pr1255/unblob_pr1255/pe.py \
-      https://raw.githubusercontent.com/onekey-sec/unblob/${PR1255_REV}/python/unblob/handlers/executable/pe.py \
- && echo "${PR1255_PE_SHA256}  /opt/pr1255/unblob_pr1255/pe.py" | sha256sum -c - \
- && sed -i 's/^from \.\.\.\(file_utils\|models\|extractors\|report\)/from unblob.\1/; s/^from \.\.\./from unblob./' /opt/pr1255/unblob_pr1255/pe.py
+RUN mkdir -p /opt/pr1255/unblob_pr1255/pe && cd /opt/pr1255/unblob_pr1255/pe \
+ && for f in _headers.py _nsis.py _payload.py _upx.py pe.py; do \
+      curl -fsSL -o "$f" \
+        "https://raw.githubusercontent.com/onekey-sec/unblob/${PR1255_REV}/python/unblob/handlers/executable/pe/$f" \
+      || exit 1; \
+    done \
+ && printf "${PR1255_SHA256}\n" | sha256sum -c -
 COPY runner-loop.sh /usr/local/bin/runner-loop.sh
 USER ubuntu
 ENV PATH=/opt/tools-venv/bin:$PATH

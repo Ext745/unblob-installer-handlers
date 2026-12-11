@@ -42,9 +42,11 @@ single-file InstallShield setup files and WiX/Burn need no external tool.
 how to install them.
 
 The Windows installer handlers sit beside the generic PE handler of unblob
-PR #1255, which unblob 26.6.4 does not contain. Without #1255 the installers
-in §7–§9 of the FSD are still claimed by these handlers, and NSIS installers
-by this package's `nsis` handler, which carries #1255's NSIS code (FSD §13b).
+PR #1255, merged into unblob on 2026-12-11 and not in any release up to
+26.11.26. Without it, NSIS installers are claimed by this package's `nsis`
+handler, which carries #1255's NSIS code (FSD §13b). With it, unblob's `pe`
+claims NSIS installers first and `nsis` has nothing to do. Either way the
+installers in §7–§9 of the FSD are claimed by these handlers.
 
 ## 2. Installation
 
@@ -98,10 +100,10 @@ unblob -P src/unblob_installers <file>
 
 NSIS installers need no other plugin: the `nsis` handler extracts them with
 `7z`. To use the generic PE handler of unblob PR #1255 alongside this
-package, load it as a plugin too: `unblob -P /opt/pr1255 <file>`, where
-`/opt/pr1255` holds the PR's `pe.py` as `.devcontainer/Dockerfile` installs
-it; this package's handlers are asked first. See §5 on what changes once
-#1255 is merged into unblob.
+package with an unblob release that lacks it, load it as a plugin too:
+`unblob -P /opt/pr1255 <file>`, where `/opt/pr1255` holds the merged `pe`
+package as `.devcontainer/Dockerfile` installs it; this package's handlers
+are then asked first. See §5 for an unblob that has it built in.
 
 ## 3. Unpacking a file
 
@@ -191,10 +193,10 @@ look for these entries.
   than one dependency module or file (FR-SF-06), a script over 64 MiB
   (NFR-SEC-04) or an LZMA dictionary over 64 MiB (NFR-SEC-05) are declined,
   not unpacked.
-- Inno Setup, Setup Factory, WiX/Burn with #1255: loaded as a plugin
-  (`unblob -P`), #1255 leaves these installers to this package. In an unblob
-  that has #1255 merged, its generic `pe` handler is asked first and claims
-  the whole installer as a plain PE (FR-PE-03, FSD §4.1).
+- unblob with #1255 built in (merged 2026-12-11, after 26.11.26): its `pe`
+  handler is asked before this package's and claims NSIS installers and UPX
+  packed PEs; the `nsis` handler then claims nothing. `pe` leaves Inno Setup,
+  Setup Factory and WiX/Burn installers to this package (FR-PE-03).
 - MCUboot: big-endian images are not recognised; encrypted payloads are not
   decrypted.
 - DfuSe: suffix-only DFU 1.1 files (no `DfuSe` prefix) are not recognised.

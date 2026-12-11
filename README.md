@@ -84,10 +84,13 @@ unblob -e out/ --report report.json updater.exe
   ONEKEY GmbH; the module header names the commit). Layout types 5 and
   later are not recognised, and member names that would land outside the
   extraction directory are skipped and reported.
-- **Handler order with #1255.** Loaded as plugins together, this package's
-  Inno Setup, Setup Factory and Burn handlers claim their installers. In an
-  unblob that has #1255 merged, its generic `pe` handler is asked first and
-  takes the whole installer as a plain PE. This has been reported on #1255.
+- **unblob's own `pe` handler.** unblob PR
+  [#1255](https://github.com/onekey-sec/unblob/pull/1255) was merged on
+  2026-12-11, after unblob 26.11.26. In an unblob that contains it, its `pe`
+  handler is asked before any plugin, and it claims NSIS installers (and UPX
+  packed PEs) first, with the same NSIS code. This package's `nsis` handler
+  then finds nothing to do; it is kept for unblob releases without `pe`.
+  `pe` leaves Inno Setup, Setup Factory and Burn installers to this package.
 - InstallShield version 6 and later is handled only as a set, not as a lone
   `data1.cab` or `data1.hdr`.
 - MCUboot signatures are not verified, and encrypted payloads are not

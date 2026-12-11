@@ -1,8 +1,9 @@
 """PE-based fixtures with PR #1255 merged into unblob (FSD §4.1 risk, §17).
 
-Once #1255 is merged, its pe handler is one of unblob's own handlers, and
-those always come before a plugin's. unblob keeps the first valid chunk at an
-offset, so pe claims the whole installer and ours is never asked.
+#1255 is merged (2026-12-11), so its pe handler is one of unblob's own
+handlers, and those always come before a plugin's. unblob keeps the first
+valid chunk at an offset. As merged, pe claims only PE files with an NSIS or
+UPX payload, so these installers are still left to this package (FR-PE-03).
 """
 
 from pathlib import Path
@@ -17,10 +18,6 @@ CASES = [
 ]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="FSD Phase 5 (after shipment), §4.1: #1255's pe comes first once merged, claims the PE",
-)
 @pytest.mark.parametrize(
     "fixture, handler", CASES, ids=[f"{h}-{p.stem}" for p, h in CASES]
 )
