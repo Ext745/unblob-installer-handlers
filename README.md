@@ -99,12 +99,12 @@ The full list is in the [user manual](docs/UserDocumentation/User-Manual.md#5-li
 
 This plugin is how these handlers ship, and it works with stock unblob. It
 doesn't wait for any of them to be merged into unblob. Three were offered
-upstream, and two carry code from open unblob pull requests:
+upstream, and two carry code from unblob pull requests:
 
 | Handler | unblob PR |
 |---|---|
-| UF2 | offered in [#1687](https://github.com/onekey-sec/unblob/pull/1687) |
-| MCUboot | offered in [#1688](https://github.com/onekey-sec/unblob/pull/1688) |
+| UF2 | offered in [#1687](https://github.com/onekey-sec/unblob/pull/1687), closed unmerged: ships only in this plugin |
+| MCUboot | offered in [#1688](https://github.com/onekey-sec/unblob/pull/1688), closed unmerged: ships only in this plugin |
 | InstallShield | offered in [#1689](https://github.com/onekey-sec/unblob/pull/1689) |
 | Single-file InstallShield (`installshield_setup`) | carries code from [#1707](https://github.com/onekey-sec/unblob/pull/1707) |
 | NSIS (`nsis`) | carries code from [#1255](https://github.com/onekey-sec/unblob/pull/1255) |

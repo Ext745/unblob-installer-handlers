@@ -2,7 +2,7 @@
 
 > `docs/Functionality/`, `docs/Method/`, `testing/` and `PLAN.md` are kept in the project's internal repository and are not in the public one. References to them here, and FSD section and requirement IDs, point there.
 
-**Updated:** 2026-12-04 · **Maturity:** `experimental` · **Visibility:** internal repo private; public copy `Ext745/unblob-installer-handlers` public since 2026-11-25
+**Updated:** 2026-12-11 · **Maturity:** `experimental` · **Visibility:** internal repo private; public copy `Ext745/unblob-installer-handlers` public since 2026-11-25
 
 ## Summary
 v0.2.1 is released (2026-11-25; no handler changes since v0.2.0), with sixteen handlers: eight for MCU firmware containers and eight for Windows installers. 223 of 226 planned tests are recorded as passing. The other 3 are FSD Phase 5 (upstream, after shipment) and don't limit the shipped plugin: TC-PE-05/06 guard a future case (if unblob PR #1255 merges, its built-in `pe` handler would run before this plugin's). TC-CON-07 waits only for the next `full.yml` record: upstream PRs became optional in FSD 0.27.0, and it now passes when each handler has a PR link or is marked "not offered".
@@ -26,11 +26,28 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 - None. (The unblob pin was loosened on 2026-11-25, decision 0008.)
 
 ## Next steps
-1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008).
-2. #1255: waiting for the merge. The human will report activity on it; the agent doesn't poll it. Internal `main` commits 285c87e, b2790a9 and this one stay unpushed until it merges, then go out with step 3.
-3. When #1255 merges: the built-in `pe` takes NSIS installers before this plugin's `nsis` handler, which only carries #1255's NSIS code until then. Retire `nsis` or redocument it, remove TC-PE-05/06's xfail, and move `/opt/pr1255` off the pin (FSD §13b, §15).
+1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008). unblob 26.11.26 (2026-11-27) is out, and it doesn't contain #1255.
+2. **SAFETY REVIEW NEEDED:** the `installshield` change parses hostile input (§18, decision 0009). It needs the human's review, then `full.yml` evidence, and a TC-CON-12 addendum for the TC-ISC-06 test change, which the human signs.
+3. #1255 merged on 2026-12-11 (merge `04c6de32`). Its final `pe` code differs from the tested `849a8b0e` only in its handler documentation. Next comes the step-3 work: the built-in `pe` takes NSIS installers before this plugin's `nsis` handler. Retire `nsis` or redocument it, remove TC-PE-05/06's xfail, and move `/opt/pr1255` off the pin (FSD §13b, §15). The README and the user manual still describe #1255's old ordering. Then push the held commits (285c87e, b2790a9, f608ba2) with this work.
+4. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
+5. Harness skills are stale (copy at 88ed585, 217 harness commits behind). Re-sync with `tools/sync_skills.py` if the human agrees.
 
 ## Session log
+- 2026-12-11: **Upstream news.**
+  - **Merged:** #1255, on 2026-12-11.
+  - **Closed unmerged:** #1687 (UF2) and #1688 (MCUboot), "already supported on our end". These now ship only in this plugin (README, PLAN.md, decision 0009).
+  - **#1689 reviewed:** 15 comments, applied to `installshield.py` as decision 0009 lists:
+    - C struct definitions with `StructParser`
+    - version 5 enforced by the pattern, held to `unshield`'s rule
+    - `cabinet_end` inlined
+    - description and limitations reworded
+
+    Not applied, each with its reason recorded: `Command`, dropping the temporary copy, the suggested pattern bytes, removing the directory handler.
+  - **Tests:** TC-ISC-06 rewritten to check the pattern; 5 pattern mutants caught. ruff and pyright clean. In the dev container, the InstallShield unit, integration and real-file tests passed (121). The full unit + integration result is in the commit message.
+  - **Not done:** not a `full.yml` record; plan statuses unchanged. **SAFETY REVIEW NEEDED.**
+  - **Not pushed:** held with the earlier commits.
+
+  Not tested on hardware. By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-04: **#1255 check.** No new comments or reviews since 7169657481. qkaiser rebased the PR onto upstream `main` and force-pushed it at 14:25Z (head `e4e6e147`; commits `bfb256d0` feature + `e4e6e147` hardening, both authored by jcrussell 2026-11-23). The five `pe/*.py` handler files are byte-identical to `849a8b0e`, so the 2026-11-25 re-test still applies. Still open, merge state blocked, no CI on the new head yet. Human decided to hold the unpushed commits until it merges. Nothing re-run; no code or test-plan changes. By: agent: Claude Opus 5.5 via Claude Code
 - 2026-11-25 (late): **#1255 upstream response.** qkaiser squashed and reviewed the PR (2026-11-23); jcrussell addressed the review and asked for another look (2026-11-24). Head is now 849a8b0e: `pe` claims only PEs with an NSIS or UPX payload and documents Inno/Burn as not claimed. Re-ran the #1255 tests against 849a8b0e in the dev container (`/opt/pr1255` pin unchanged, temporary pytest override): TC-PE-05 6/6 and TC-PE-06 XPASS(strict), TC-NSIS-01 3/3, TC-PE-01/04, TC-INNO-04, TC-PKG-03/04 pass. UPX untested. Reply draft updated (`docs/Method/project/upstream/pr1255-reply-draft.md`) with simpler wording the human approved; posted as comment 7169657481. Not recorded in the test plan (not a `full.yml` run). By: agent: Claude Opus 5.5 via Claude Code
 - 2026-11-25 (end of session):

@@ -10,6 +10,21 @@ also carry the sdist.
 Requirement IDs (FR-…, NFR-…) refer to the project's functional
 specification, kept in the project's internal repository (not public).
 
+## [Unreleased]
+
+### Changed
+
+- `installshield`: header parsing uses C struct definitions (`StructParser`),
+  and the version 5 check moved into the handler's search pattern, following
+  the review of unblob PR
+  [#1689](https://github.com/onekey-sec/unblob/pull/1689). The same cabinets
+  are claimed, with the same chunk ends. The handler description and
+  limitations were reworded.
+- UF2 and MCUboot ship only in this plugin: their unblob pull requests
+  ([#1687](https://github.com/onekey-sec/unblob/pull/1687),
+  [#1688](https://github.com/onekey-sec/unblob/pull/1688)) were closed
+  unmerged.
+
 ## [0.2.1] — 2026-11-25
 
 No handler changes. Packaging, CI and the public copy of the repository.

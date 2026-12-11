@@ -1,5 +1,6 @@
 """InstallShield cabinet layout checks (FSD §6) on hand-built headers."""
 
+import re
 import struct
 
 import pytest
@@ -7,19 +8,56 @@ from unblob.file_utils import File, InvalidInputFormat
 
 from tests.conftest import INPUTS
 from tests.samples import handler
+from unblob_installers.installshield import PATTERN
 
 V21 = 0x04000834  # InstallShield 2015+ (the Realtek set's version)
+MATCH = re.compile(PATTERN.as_regex(), re.DOTALL)  # unblob scans with DOTALL
 
 
-@pytest.mark.parametrize("descriptor_size", [0, 29456], ids=["data-cab", "hdr"])
-def test_tc_isc_06_v6_cabinet_file_not_claimed(descriptor_size: int):
+def _unshield_layout_is_v5(version: int) -> bool:
+    """Whether unshield 1.6.2 (libunshield.c) reads the version 5 layout."""
+    if version >> 24 == 1:
+        major = (version >> 12) & 0xF
+    elif version >> 24 in (2, 4):
+        major = (version & 0xFFFF) // 100
+    else:
+        return False  # unshield does not read the cabinet
+    return max(major, 5) == 5
+
+
+def _v21_header(descriptor_size: int) -> bytes:
     header = struct.pack("<4sIIII", b"ISc(", V21, 0, 0x200, descriptor_size)
-    data = header + bytes(0x200 + descriptor_size)
-    with (
-        File.from_bytes(data) as file,
-        pytest.raises(InvalidInputFormat, match="version 5"),
-    ):
-        handler("installshield").calculate_chunk(file, 0)
+    return header + bytes(0x200 + descriptor_size)
+
+
+def _pattern_follows_unshield() -> None:
+    # Every low two bytes for the version prefixes unshield knows, and every
+    # prefix with a few low two bytes; byte 6 does not take part in the rule.
+    lows = range(0x10000)
+    cases = [(prefix, low) for prefix in (0, 1, 2, 3, 4, 5, 0xFF) for low in lows]
+    cases += [(prefix, low) for prefix in range(256) for low in (0, 0x257, 0x258)]
+    for prefix, low in cases:
+        version = prefix << 24 | 0xA5 << 16 | low
+        header = b"ISc(" + struct.pack("<I", version)
+        matched = MATCH.fullmatch(header) is not None
+        assert matched == _unshield_layout_is_v5(version), hex(version)
+
+
+@pytest.mark.parametrize(
+    "check",
+    [
+        pytest.param(lambda: _v21_header(0), id="data-cab"),
+        pytest.param(lambda: _v21_header(29456), id="hdr"),
+        pytest.param(_pattern_follows_unshield, id="pattern-is-unshield-v5"),
+    ],
+)
+def test_tc_isc_06_v6_cabinet_file_not_claimed(check):
+    # The version is checked by the handler's pattern: unblob never calls
+    # calculate_chunk on a header the pattern does not match.
+    data = check()
+    if data is not None:
+        assert MATCH.match(data) is None
+        assert MATCH.search(data) is None
 
 
 # FR-ISC-07: malformed version 5 descriptors, built on the fixture cabinet.
