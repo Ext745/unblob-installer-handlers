@@ -30,7 +30,6 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 2. **SAFETY REVIEW NEEDED:** the `installshield` change parses hostile input (§18, decision 0009). It needs the human's review, then `full.yml` evidence, and a TC-CON-12 addendum for the TC-ISC-06 test change, which the human signs.
 3. #1255 step 3 done (2026-12-11, uncommitted evidence): `/opt/pr1255` repinned to the merge commit; the dev container was updated in place to match the Dockerfile (old copy at `/opt/pr1255.6e799adc.bak`), so the image still needs a rebuild to match. TC-PE-05/06 un-xfailed; `nsis` kept and redocumented (FSD 0.29.0, README, user manual). Needs a `full.yml` record and a TC-CON-12 addendum for the changed tests. Push the held commits with it.
 4. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
-5. Harness skills are stale (copy at 88ed585, 217 harness commits behind). Re-sync with `tools/sync_skills.py` if the human agrees.
 
 ## Session log
 - 2026-12-11: **Upstream news.**
@@ -46,6 +45,8 @@ A host-side plugin, so "real" here means real files on the project's runner. See
   - **Tests:** TC-ISC-06 rewritten to check the pattern; 5 pattern mutants caught. ruff and pyright clean. In the dev container, the InstallShield unit, integration and real-file tests passed (121). The full unit + integration result is in the commit message.
   - **Not done:** not a `full.yml` record; plan statuses unchanged. **SAFETY REVIEW NEEDED.**
   - **Not pushed:** held with the earlier commits.
+
+  - **Later the same day:** #1255 step 3 (e789fce, FSD 0.29.0) and TC-CON-12 addendum V prepared (a306b7a, sign-off blank). Harness skills re-synced to harness 6f2c061; `.claude/` isn't tracked. Push and `full.yml` wait on a new `gh` login: the stored token went invalid mid-session.
 
   Not tested on hardware. By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-04: **#1255 check.** No new comments or reviews since 7169657481. qkaiser rebased the PR onto upstream `main` and force-pushed it at 14:25Z (head `e4e6e147`; commits `bfb256d0` feature + `e4e6e147` hardening, both authored by jcrussell 2026-11-23). The five `pe/*.py` handler files are byte-identical to `849a8b0e`, so the 2026-11-25 re-test still applies. Still open, merge state blocked, no CI on the new head yet. Human decided to hold the unpushed commits until it merges. Nothing re-run; no code or test-plan changes. By: agent: Claude Opus 5.5 via Claude Code
