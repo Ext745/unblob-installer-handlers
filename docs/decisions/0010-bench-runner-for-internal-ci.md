@@ -20,4 +20,4 @@ In the internal repository, `hygiene.yml` and both events of `ci.yml` (push and 
 - The internal repository uses no Actions minutes.
 - Hygiene waits behind a running suite (one job at a time on the bench runner), and doesn't run while the bench PC is off. Hygiene has no `concurrency` group, so it can't cancel a queued `bench` job. CI pull requests use the `bench` group, so one can cancel a pending suite.
 - `hygiene.yml` differs from the repo kit's copy (Ext745/project-template); the kit is unchanged.
-- First run on the bench not yet observed when this was written.
+- First run on the bench: Hygiene 48911412818 at 3ef5ffc (2026-12-12), runner `workbench-7090`: gitleaks 357 commits, no leaks; scrub check and self-test passed.

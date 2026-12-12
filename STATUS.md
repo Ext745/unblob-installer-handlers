@@ -28,7 +28,7 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 ## Next steps
 1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008). unblob 26.11.26 (2026-11-27) is out, and it doesn't contain #1255.
 2. **Human:** tag `v0.2.2` on the gate commit and push it (release run on the bench runner). Then `make publish-releases`, the harness pin hand-back, reinstall on the bench PC and a bench check with one real file per handler (as for v0.2.1).
-3. Decision 0010 (internal CI on the bench runner, no Actions minutes): committed after the gate commit, not yet run on the bench. Watch the first Hygiene run there.
+3. Decision 0010 done: internal Hygiene and CI run on the bench runner (first Hygiene there: 48911412818, success). Internal pushes use no Actions minutes.
 4. `runner-loop.sh`: recreating the container leaves the old runner session on GitHub, and a job queued meanwhile stays queued (seen 2026-12-12; cancel + re-run fixed it). Deregister on SIGTERM, next release.
 5. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
 
@@ -37,7 +37,7 @@ A host-side plugin, so "real" here means real files on the project's runner. See
   - Dev container image rebuilt from the Dockerfile and the container recreated: `/opt/pr1255` at #1255's merge commit now comes from the image; TC-PE-05/06 pass in it (7 cases).
   - Version 0.2.2 (657baa0), CHANGELOG dated, compare links for 0.2.1/0.2.2. TC-CON-12 release addendum W signed by Ext745 at 657baa0 (cb193b7).
   - Full suite 48907916494 at 657baa0 (460 passed) recorded, 226/226; release dry run 48902986711 recorded in `release-verification`. Ready-for-shipment checked by the agent (not independent): rows 1-7, mechanical checks and the judgement check met; gate record in the plan.
-  - CI: Hygiene and internal PR checks moved to the bench runner in the internal repository (decision 0010, supersedes 0004), so internal pushes use no Actions minutes; the public copy keeps hosted jobs. Not yet run on the bench (the scrub steps were tried in the container: exit 0).
+  - CI: Hygiene and internal PR checks moved to the bench runner in the internal repository (decision 0010, supersedes 0004), so internal pushes use no Actions minutes; the public copy keeps hosted jobs. First bench run 48911412818 at 3ef5ffc passed (gitleaks 357 commits, no leaks).
   - Runner: after the container was recreated, a queued job sat for 30 min (stale runner session); cancel + re-run fixed it.
 
   Not tested on hardware (no bench-PC reinstall of 0.2.2). By: agent: Claude Opus 5.5 via Claude Code
