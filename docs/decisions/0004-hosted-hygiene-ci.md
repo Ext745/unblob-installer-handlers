@@ -1,6 +1,6 @@
 # 0004 — Hosted CI for hygiene checks only
 
-**Date:** 2026-11-06 · **Status:** accepted · **Proposed by:** agent, same choice the owner accepted on the mqtt-heartbeat pilot
+**Date:** 2026-11-06 · **Status:** superseded by 0010 · **Proposed by:** agent, same choice the owner accepted on the mqtt-heartbeat pilot
 
 ## Context
 `ci.yml` keeps every job on the project's own runner, for hosted minutes among other reasons. 0006 later moved the pull-request checks to a hosted runner too. The repo kit's checks need no project tools.

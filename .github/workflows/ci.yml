@@ -1,10 +1,13 @@
 name: lint + unit tests
 
-# Pushes to main run on the project's own runner next to the bench
-# (.devcontainer). Pull requests run on a GitHub-hosted runner instead, so
-# code from a fork never runs on the bench PC: lint, types and the unit tier
+# In the internal repository, pushes to main and pull requests run on the
+# project's own runner next to the bench (.devcontainer), using no Actions
+# minutes (docs/decisions/0010-bench-runner-for-internal-ci.md); the runner's
+# job-started hook refuses code from any other repository. In the public copy,
+# pull requests (possibly from forks) and pushes run on a GitHub-hosted runner,
+# so code from a fork never runs on the bench PC: lint, types and the unit tier
 # (the integration tier needs the pinned extractors only the project's runner
-# has; it runs there after the merge). Every push gets the fast
+# has). Every push gets the fast
 # tiers: lint, types, unit and integration tests, about 5 minutes. The slow
 # tiers (journey, real-file, and TC-CON-02's re-run under Python 3.10 and
 # 3.14) and the JUnit report plan statuses are recorded from run in the
@@ -13,8 +16,7 @@ name: lint + unit tests
 # reads those paths.
 # The bench runner serves only the internal repository; the public copy
 # runs the hosted job on pushes too (docs/decisions/0007-public-copy.md).
-# Secret and personal-data scans run in hygiene.yml, also hosted
-# (docs/decisions/0004-hosted-hygiene-ci.md, 0006-pull-requests-hosted.md).
+# Secret and personal-data scans run in hygiene.yml.
 
 on:
   push:
@@ -28,7 +30,7 @@ permissions:
 
 jobs:
   check:
-    if: github.event_name == 'push' && github.repository == 'Ext745/unblob-installer-handlers-internal'
+    if: github.repository == 'Ext745/unblob-installer-handlers-internal'
     runs-on: [self-hosted, testbench]
     concurrency:
       group: bench         # one job at a time on the runner next to the bench
@@ -58,10 +60,10 @@ jobs:
           --deselect tests/integration/test_constraints.py::test_tc_con_02_suites_pass_under_3_10_and_3_14
 
   pull-request:
-    # GitHub-hosted: a pull request, possibly from a fork, never reaches the
-    # bench runner. No secrets; contents read-only. Also every push to the
-    # public copy, which has no bench runner.
-    if: github.event_name == 'pull_request' || github.repository != 'Ext745/unblob-installer-handlers-internal'
+    # GitHub-hosted, public copy only: a pull request, possibly from a fork,
+    # never reaches the bench runner. No secrets; contents read-only. Also every
+    # push to the public copy, which has no bench runner.
+    if: github.repository != 'Ext745/unblob-installer-handlers-internal'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

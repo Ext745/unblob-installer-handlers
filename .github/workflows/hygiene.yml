@@ -1,7 +1,9 @@
 name: Hygiene
 
-# Secret and personal-data scans only. Lint and tests stay on the project's own
-# runner in ci.yml. See docs/decisions/0004-hosted-hygiene-ci.md.
+# Secret and personal-data scans only. Lint and tests are in ci.yml.
+# In the internal repository this runs on the project's own runner, so it uses
+# no Actions minutes; the public copy, which has no such runner and where
+# hosted minutes are free, runs it hosted (docs/decisions/0010-bench-runner-for-internal-ci.md).
 on:
   push:
     branches: [main, master]   # PR commits are covered by pull_request, so they don't run twice
@@ -15,13 +17,16 @@ env:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository == 'Ext745/unblob-installer-handlers-internal' && fromJSON('["self-hosted","testbench"]') || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0   # full history, so gitleaks scans every commit
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      # The bench container has its own python3 (3.14), and may have no
+      # setup-python build for its Ubuntu release.
+      - if: github.repository != 'Ext745/unblob-installer-handlers-internal'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
@@ -31,7 +36,13 @@ jobs:
           ./gitleaks git --log-opts="--all" --redact --no-banner .
 
       - name: Personal data scan
+        if: github.repository != 'Ext745/unblob-installer-handlers-internal'
         run: make scrub-check
+
+      # The bench container has no make: the Makefile's scrub-check recipe, verbatim.
+      - name: Personal data scan (bench runner)
+        if: github.repository == 'Ext745/unblob-installer-handlers-internal'
+        run: git grep -Il '' -- . ':!tools/scrub.py' ':!*lock.json' ':!*.lock' ':!tests/realfile/test_setupfactory_real.py' | xargs -r python3 tools/scrub.py --check
 
       - name: Scrubber self-test
         run: python3 tools/scrub.py --self-test

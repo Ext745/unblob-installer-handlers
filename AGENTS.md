@@ -36,7 +36,7 @@ make publish-releases  # after a release: copy it to the public copy
 - `make test`: scrubber self-test, then ruff, pyright and pytest, as `ci.yml` does.
 - `make hil`: the journey tests (`pytest -m journey`). Needs the real-file store and the project's runner.
 
-Pushes to `main` run lint, types, unit and integration tests on the project's runner (`ci.yml`); pull requests run lint, types and the unit tier on a hosted runner (decision 0006). The slow tiers and the plan's recorded results come from `full.yml`, started by hand. A green `Hygiene` run, or a hosted run of any kind, proves nothing about the handlers.
+In the internal repository, pushes to `main` and pull requests run lint, types, unit and integration tests on the project's runner (`ci.yml`), and so does `Hygiene`: no Actions minutes (decision 0010). In the public copy, pushes and pull requests run lint, types and the unit tier on a hosted runner (decision 0006). The slow tiers and the plan's recorded results come from `full.yml`, started by hand. A green `Hygiene` run, or a hosted run of any kind, proves nothing about the handlers.
 
 ## Working rules
 1. **Start** by reading `STATUS.md` and `GOAL.md`.

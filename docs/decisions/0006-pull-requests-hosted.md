@@ -1,6 +1,6 @@
 # 0006 — Pull requests run on a GitHub-hosted runner
 
-**Date:** 2026-11-25 · **Status:** accepted · **Proposed by:** agent, accepted by the owner (commit `baacb65`)
+**Date:** 2026-11-25 · **Status:** accepted, narrowed by 0010 (the internal repository's pull requests run on the bench runner; the hosted job is for the public copy) · **Proposed by:** agent, accepted by the owner (commit `baacb65`)
 
 ## Context
 `ci.yml` ran every job on the project's own runner next to the bench (0004). Once the repo is public, a pull request from a fork would run its code on that runner.
