@@ -52,14 +52,23 @@ single-file InstallShield setup files and WiX/Burn need no external tool.
 
 ## Installation
 
-The package is not on PyPI. Install it into the same environment as unblob:
+The package is not on PyPI. Install the wheel from a
+[GitHub release](https://github.com/Ext745/unblob-installer-handlers/releases)
+into the same environment as unblob. It is the exact file the release
+workflow ran the journey tests on. For the current release, v0.2.2:
 
 ```sh
-pip install git+https://github.com/Ext745/unblob-installer-handlers
+pip install "https://github.com/Ext745/unblob-installer-handlers/releases/download/v0.2.2/unblob_installer_handlers-0.2.2-py3-none-any.whl#sha256=1bc03bf6e4f9d3fcd12db64d7162c834ec6e4499ab248d324634e4aa1a6ea0d4"
 ```
 
-or from a checkout with `pip install .`. Releases attach a wheel to the
-GitHub release page. Check that unblob sees the handlers and their tools:
+pip checks the `#sha256=` value and refuses a file that doesn't match.
+Releases from 0.2.1 on also carry the sdist.
+
+To try unreleased changes, install from `main` instead (`pip install
+git+https://github.com/Ext745/unblob-installer-handlers`, or `pip install .`
+from a checkout); no release run has tested that code.
+
+Check that unblob sees the handlers and their tools:
 
 ```sh
 unblob --show-external-dependencies
