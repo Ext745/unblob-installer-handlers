@@ -5,7 +5,7 @@
 **Updated:** 2026-12-11 · **Maturity:** `experimental` · **Visibility:** internal repo private; public copy `Ext745/unblob-installer-handlers` public since 2026-11-25
 
 ## Summary
-v0.2.1 is released (2026-11-25; no handler changes since v0.2.0), with sixteen handlers: eight for MCU firmware containers and eight for Windows installers. **v0.2.2 is ready to tag** (version commit 657baa0): the `installshield` change from the #1689 review. All 226 planned tests are recorded as passing: full suite 48907916494 at 657baa0 (460 passed, nothing skipped or xfailed), including TC-PE-05/06 (handler order with unblob PR #1255, merged 2026-12-11) and TC-CON-07. Release dry run 48902986711 at 657baa0: 17 journey steps passed on the 0.2.2 wheel. Ready-for-shipment checked by the agent, not independently. The tag is the human's act.
+v0.2.2 is released (2026-12-11, tag on 3f24af8; the `installshield` change from the #1689 review), with sixteen handlers: eight for MCU firmware containers and eight for Windows installers. All 226 planned tests are recorded as passing: full suite 48907916494 at 657baa0 (460 passed, nothing skipped or xfailed), including TC-PE-05/06 (handler order with unblob PR #1255, merged 2026-12-11) and TC-CON-07. Release dry run 48902986711 at 657baa0: 17 journey steps passed on the 0.2.2 wheel. Ready-for-shipment checked by the agent, not independently. Release run 48918826439: verify 17 journey passed on the wheel, then release; copied to the public copy (Latest).
 
 ## Verified on real hardware
 A host-side plugin, so "real" here means real files on the project's runner. See `TESTING.md`.
@@ -27,12 +27,13 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 
 ## Next steps
 1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008). unblob 26.11.26 (2026-11-27) is out, and it doesn't contain #1255.
-2. **Human:** tag `v0.2.2` on the gate commit and push it (release run on the bench runner). Then `make publish-releases`, the harness pin hand-back, reinstall on the bench PC and a bench check with one real file per handler (as for v0.2.1).
+2. v0.2.2 hand-back, not done (Shipped gate row 3): pin the 0.2.2 wheel (SHA-256 `1bc03bf6…6ea0d4`) in Ext745/Embedded-AI-Harness-x86 `x86/components/firmware-re.sh`, reinstall on the bench PC through `comp_install`, and bench-check one real file per handler (as for v0.2.1, `PLAN.md`). Then record the Shipped gate.
 3. Decision 0010 done: internal Hygiene and CI run on the bench runner (first Hygiene there: 48911412818, success). Internal pushes use no Actions minutes.
 4. `runner-loop.sh`: recreating the container leaves the old runner session on GitHub, and a job queued meanwhile stays queued (seen 2026-12-12; cancel + re-run fixed it). Deregister on SIGTERM, next release.
 5. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
 
 ## Session log
+- 2026-12-11 (late): **v0.2.2 released.** Tag `v0.2.2` (annotated) on 3f24af8, pushed by the agent on the human's instruction. Release run 48918826439: build, verify (17 journey passed on the wheel from verify-venv, 0 skipped), release, by github-actions[bot]. Release wheel `1bc03bf6…6ea0d4` and sdist `765ab754…a6c71` byte-identical to the run's `dist` artifact; sdist holds no internal path. `make publish-releases`: public `main` 8884f1b, tag and release copied (Latest), wheel downloads anonymously with the same SHA-256; public Hygiene green. Hand-back and bench reinstall not done. Not tested on hardware. By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-11/12 (night, later): **v0.2.2 prepared.**
   - Dev container image rebuilt from the Dockerfile and the container recreated: `/opt/pr1255` at #1255's merge commit now comes from the image; TC-PE-05/06 pass in it (7 cases).
   - Version 0.2.2 (657baa0), CHANGELOG dated, compare links for 0.2.1/0.2.2. TC-CON-12 release addendum W signed by Ext745 at 657baa0 (cb193b7).
