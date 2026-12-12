@@ -20,3 +20,5 @@ services:
       # so never in the repo. Read-only inside the container.
       - /srv/unblob-realfiles:/srv/realfiles:ro
     restart: unless-stopped
+    # runner-loop.sh signs the runner off GitHub on SIGTERM; give it time.
+    stop_grace_period: 90s
