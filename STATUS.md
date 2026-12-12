@@ -20,7 +20,7 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 
 ## Known broken / limitations
 - The internal releases' sdists, v0.1.0 to v0.2.0, contain the internal records and the two board MACs. They stay internal; the public copy's releases carry only the wheels. Never attach them anywhere public.
-- Hosted CI jobs can't start in the private internal repo: GitHub reports a billing or spending-limit block. On the public copy they run (probe PR #1, 2026-11-25: Hygiene and the hosted job passed). Earlier note: the block was seen (2026-11-25, probe PR #2). See `docs/decisions/0006-pull-requests-hosted.md`.
+- The internal repo runs no hosted CI jobs: Hygiene, CI and pull-request checks all run on the bench runner, so they wait behind a running suite and don't run while the bench PC is off (decision 0010). The public copy runs hosted jobs (free there).
 - Upstream PRs are optional (FSD 0.27.0): a handler is offered to unblob only if there is public interest after the repo is public.
 
 ## Open questions
@@ -31,6 +31,13 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 2. #1689: **on hold by the human's choice (2026-12-11)**; don't draft or post a reply until the human asks. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
 
 ## Session log
+- 2026-12-11 (end of session): **Summary.** Recorded full suites 48898954202 (1732e26) and 48907916494 (657baa0), 226/226. The human signed TC-CON-12 addenda V (incl. the `installshield` SAFETY REVIEW) and W. Dev container image rebuilt. v0.2.2 released (tag 3f24af8, release run 48918826439), copied to the public copy, handed back (harness b70339f), reinstalled and bench-checked 17/17. Internal CI moved to the bench runner (decision 0010; no Actions minutes). `runner-loop.sh` signs the runner off on stop. Public copy synced (b26ebda).
+  - **Not independent:** the ready-for-shipment and shipped gate checks for v0.2.2 were done by the agent.
+  - **Not verified:** `actionlint` on the changed workflows (not installed; its container run was refused), though both workflows have since run green on the bench. The public copy's hosted "lint + unit tests" at b26ebda was still running at session end.
+  - **On hold:** the #1689 reply, by the human's choice.
+  - **Next session:** check the public run at b26ebda; watch the weekly `unblob latest` runs for an unblob release that includes #1255.
+
+  By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-11 (late): **Runner signs off on stop.** `runner-loop.sh`: on SIGTERM it stops `run.sh` gracefully (`RUNNER_MANUALLY_TRAP_SIG=1`, so the listener ends its GitHub session) and removes its registration; at start it deletes any leftover registration under its name; sleeps no longer delay a stop. `compose.yaml`: `stop_grace_period: 90s`. Image rebuilt, container recreated. Observed: recreate from the old script left registration 208, deleted at start (209, no session conflict); `docker compose stop` took 38 s, "Runner removed successfully", 0 runners listed while stopped; start registered 210. `.devcontainer/` is in TC-CON-12's scope: the next release addendum covers it. By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-11 (late): **v0.2.2 handed back.** Harness b70339f pins the 0.2.2 wheel (host tests 1034 passed, ruff clean; pushed). Reinstalled on the bench PC through `firmware-re`'s `comp_install` run as root (no warnings; installed wheel hash = release). Bench check 17/17, Avigo 51/51 MD5; two WARNINGs from unblob's built-in `arc`/`gzip` on false-positive chunks, as in v0.2.1. Shipped gate recorded (agent, not independent). By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-11 (late): **v0.2.2 released.** Tag `v0.2.2` (annotated) on 3f24af8, pushed by the agent on the human's instruction. Release run 48918826439: build, verify (17 journey passed on the wheel from verify-venv, 0 skipped), release, by github-actions[bot]. Release wheel `1bc03bf6…6ea0d4` and sdist `765ab754…a6c71` byte-identical to the run's `dist` artifact; sdist holds no internal path. `make publish-releases`: public `main` 8884f1b, tag and release copied (Latest), wheel downloads anonymously with the same SHA-256; public Hygiene green. Hand-back and bench reinstall not done. Not tested on hardware. By: agent: Claude Opus 5.5 via Claude Code
