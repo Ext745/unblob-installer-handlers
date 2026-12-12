@@ -28,7 +28,7 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 
 ## Next steps
 1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008). unblob 26.11.26 (2026-11-27) is out, and it doesn't contain #1255.
-2. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
+2. #1689: **on hold by the human's choice (2026-12-11)**; don't draft or post a reply until the human asks. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
 
 ## Session log
 - 2026-12-11 (late): **Runner signs off on stop.** `runner-loop.sh`: on SIGTERM it stops `run.sh` gracefully (`RUNNER_MANUALLY_TRAP_SIG=1`, so the listener ends its GitHub session) and removes its registration; at start it deletes any leftover registration under its name; sleeps no longer delay a stop. `compose.yaml`: `stop_grace_period: 90s`. Image rebuilt, container recreated. Observed: recreate from the old script left registration 208, deleted at start (209, no session conflict); `docker compose stop` took 38 s, "Runner removed successfully", 0 runners listed while stopped; start registered 210. `.devcontainer/` is in TC-CON-12's scope: the next release addendum covers it. By: agent: Claude Opus 5.5 via Claude Code
