@@ -12,6 +12,8 @@ specification, kept in the project's internal repository (not public).
 
 ## [Unreleased]
 
+## [0.2.2] — 2026-12-11
+
 ### Changed
 
 - `installshield`: header parsing uses C struct definitions (`StructParser`),
@@ -125,6 +127,8 @@ firmware containers; `installshield`, `installshield_set`, `inno`,
 Through the `unblob` command, Inno Setup and InstallShield extraction fails
 in this version; use 0.1.1 or later.
 
+[0.2.2]: https://github.com/Ext745/unblob-installer-handlers/compare/v0.2.1...v0.2.2
+[0.2.1]: https://github.com/Ext745/unblob-installer-handlers/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Ext745/unblob-installer-handlers/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/Ext745/unblob-installer-handlers/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Ext745/unblob-installer-handlers/compare/v0.1.0...v0.1.1
