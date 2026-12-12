@@ -9,13 +9,14 @@ v0.2.2 is released (2026-12-11, tag on 3f24af8; the `installshield` change from 
 
 ## Verified on real hardware
 A host-side plugin, so "real" here means real files on the project's runner. See `TESTING.md`.
+- Bench check on v0.2.2 after reinstalling it on the bench PC (2026-12-11): one real file per handler through the installed `unblob` command, 17/17 exit 0 with the chunk from the intended handler; the InstallShield set 51/51 MD5 (`PLAN.md`).
 - v0.2.0 release run 45529483286: journey 17 passed on the released wheel.
 - Bench check on v0.2.1 after reinstalling it on the bench PC (2026-11-25): one real file per handler through the installed `unblob` command, all exit 0 with the chunk from the intended handler; the InstallShield set 51/51 MD5 (`PLAN.md`).
 - Bench check on v0.2.0 after reinstalling it on the bench PC: one real file per new format through the installed `unblob` command, all exit 0 with the chunk from the intended handler (`PLAN.md`).
 - Boards prove where the firmware test files came from: RP2040, ESP32-S3 and classic ESP32 on 2026-10-24.
 
 ## Implemented, not hardware-tested
-- `installshield` after the #1689 review (3fb0aba): full suite green on the runner, real-file tests included; not reinstalled or bench-checked on the bench PC, not released.
+- Nothing outstanding: v0.2.2 is released and bench-checked.
 
 ## Known broken / limitations
 - The internal releases' sdists, v0.1.0 to v0.2.0, contain the internal records and the two board MACs. They stay internal; the public copy's releases carry only the wheels. Never attach them anywhere public.
@@ -27,12 +28,11 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 
 ## Next steps
 1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008). unblob 26.11.26 (2026-11-27) is out, and it doesn't contain #1255.
-2. v0.2.2 hand-back, not done (Shipped gate row 3): pin the 0.2.2 wheel (SHA-256 `1bc03bf6…6ea0d4`) in Ext745/Embedded-AI-Harness-x86 `x86/components/firmware-re.sh`, reinstall on the bench PC through `comp_install`, and bench-check one real file per handler (as for v0.2.1, `PLAN.md`). Then record the Shipped gate.
-3. Decision 0010 done: internal Hygiene and CI run on the bench runner (first Hygiene there: 48911412818, success). Internal pushes use no Actions minutes.
-4. `runner-loop.sh`: recreating the container leaves the old runner session on GitHub, and a job queued meanwhile stays queued (seen 2026-12-12; cancel + re-run fixed it). Deregister on SIGTERM, next release.
-5. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
+2. `runner-loop.sh`: recreating the container leaves the old runner session on GitHub, and a job queued meanwhile stays queued (seen 2026-12-12; cancel + re-run fixed it). Deregister on SIGTERM, next release.
+3. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
 
 ## Session log
+- 2026-12-11 (late): **v0.2.2 handed back.** Harness b70339f pins the 0.2.2 wheel (host tests 1034 passed, ruff clean; pushed). Reinstalled on the bench PC through `firmware-re`'s `comp_install` run as root (no warnings; installed wheel hash = release). Bench check 17/17, Avigo 51/51 MD5; two WARNINGs from unblob's built-in `arc`/`gzip` on false-positive chunks, as in v0.2.1. Shipped gate recorded (agent, not independent). By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-11 (late): **v0.2.2 released.** Tag `v0.2.2` (annotated) on 3f24af8, pushed by the agent on the human's instruction. Release run 48918826439: build, verify (17 journey passed on the wheel from verify-venv, 0 skipped), release, by github-actions[bot]. Release wheel `1bc03bf6…6ea0d4` and sdist `765ab754…a6c71` byte-identical to the run's `dist` artifact; sdist holds no internal path. `make publish-releases`: public `main` 8884f1b, tag and release copied (Latest), wheel downloads anonymously with the same SHA-256; public Hygiene green. Hand-back and bench reinstall not done. Not tested on hardware. By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-11/12 (night, later): **v0.2.2 prepared.**
   - Dev container image rebuilt from the Dockerfile and the container recreated: `/opt/pr1255` at #1255's merge commit now comes from the image; TC-PE-05/06 pass in it (7 cases).
