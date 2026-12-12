@@ -5,7 +5,7 @@
 **Updated:** 2026-12-11 · **Maturity:** `experimental` · **Visibility:** internal repo private; public copy `Ext745/unblob-installer-handlers` public since 2026-11-25
 
 ## Summary
-v0.2.1 is released (2026-11-25; no handler changes since v0.2.0), with sixteen handlers: eight for MCU firmware containers and eight for Windows installers. All 226 planned tests are recorded as passing: full suite 48898954202 at 1732e26 (460 passed, nothing skipped or xfailed). This includes TC-PE-05/06, which check the handler order with unblob PR #1255 (merged 2026-12-11) built in, and TC-CON-07. The `installshield` change from the #1689 review is in `main` but not yet in a release.
+v0.2.1 is released (2026-11-25; no handler changes since v0.2.0), with sixteen handlers: eight for MCU firmware containers and eight for Windows installers. **v0.2.2 is ready to tag** (version commit 657baa0): the `installshield` change from the #1689 review. All 226 planned tests are recorded as passing: full suite 48907916494 at 657baa0 (460 passed, nothing skipped or xfailed), including TC-PE-05/06 (handler order with unblob PR #1255, merged 2026-12-11) and TC-CON-07. Release dry run 48902986711 at 657baa0: 17 journey steps passed on the 0.2.2 wheel. Ready-for-shipment checked by the agent, not independently. The tag is the human's act.
 
 ## Verified on real hardware
 A host-side plugin, so "real" here means real files on the project's runner. See `TESTING.md`.
@@ -27,11 +27,20 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 
 ## Next steps
 1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008). unblob 26.11.26 (2026-11-27) is out, and it doesn't contain #1255.
-2. Rebuild the dev container image: `/opt/pr1255` at #1255's merge commit exists only in the running container (updated in place; old copy `/opt/pr1255.6e799adc.bak`). The Dockerfile already matches; a container recreated from the old image would run TC-PE-05/06 against the old pin.
-3. Decide whether to release the `installshield` change (v0.2.2), then bench-check it on the bench PC.
-4. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
+2. **Human:** tag `v0.2.2` on the gate commit and push it (release run on the bench runner). Then `make publish-releases`, the harness pin hand-back, reinstall on the bench PC and a bench check with one real file per handler (as for v0.2.1).
+3. Decision 0010 (internal CI on the bench runner, no Actions minutes): committed after the gate commit, not yet run on the bench. Watch the first Hygiene run there.
+4. `runner-loop.sh`: recreating the container leaves the old runner session on GitHub, and a job queued meanwhile stays queued (seen 2026-12-12; cancel + re-run fixed it). Deregister on SIGTERM, next release.
+5. #1689: answer the review. No draft yet, by the human's choice. Decision 0009 lists the items not applied and why. The review's "missing integration tests" is unclear: the PR has `__input__`/`__output__` for three inputs.
 
 ## Session log
+- 2026-12-11/12 (night, later): **v0.2.2 prepared.**
+  - Dev container image rebuilt from the Dockerfile and the container recreated: `/opt/pr1255` at #1255's merge commit now comes from the image; TC-PE-05/06 pass in it (7 cases).
+  - Version 0.2.2 (657baa0), CHANGELOG dated, compare links for 0.2.1/0.2.2. TC-CON-12 release addendum W signed by Ext745 at 657baa0 (cb193b7).
+  - Full suite 48907916494 at 657baa0 (460 passed) recorded, 226/226; release dry run 48902986711 recorded in `release-verification`. Ready-for-shipment checked by the agent (not independent): rows 1-7, mechanical checks and the judgement check met; gate record in the plan.
+  - CI: Hygiene and internal PR checks moved to the bench runner in the internal repository (decision 0010, supersedes 0004), so internal pushes use no Actions minutes; the public copy keeps hosted jobs. Not yet run on the bench (the scrub steps were tried in the container: exit 0).
+  - Runner: after the container was recreated, a queued job sat for 30 min (stale runner session); cancel + re-run fixed it.
+
+  Not tested on hardware (no bench-PC reinstall of 0.2.2). By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-11 (night): **Evidence recorded.**
   - Full suite 48898954202 at 1732e26: 460 passed, 0 skipped/xfailed; plan statuses recorded from its JUnit artifact, now 226/226 successful (TC-PE-05/06, TC-CON-07 newly successful).
   - TC-CON-12 addendum V signed by Ext745 at e789fce (V1-V4 ok); this was also the human's SAFETY REVIEW of the `installshield` change (V1). Recorded in the plan (9a07fcc).
