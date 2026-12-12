@@ -23,7 +23,7 @@ No soak has been recorded. This is a host-side plugin that runs per file, so tes
 Result key: ✅ pass (clean) · ⚠️ degraded (completed, with errors / resets / restarts / leak) · ❌ fail (process died)
 
 ## Sessions
-Rows up to 2026-10-30 are *backfilled, unverified*: copied from `testing/test-plan.yaml`, `PLAN.md` and commit messages, nothing re-run. Later rows are copied from `PLAN.md`'s release records.
+Rows up to 2026-10-30 are *backfilled, unverified*: copied from `testing/test-plan.yaml`, `PLAN.md` and commit messages, nothing re-run. Later rows are copied from `PLAN.md`'s release and hand-back records and the test plan's Shipped gate records.
 
 | Date | Rig | Commit | What ran | Recorded result |
 |---|---|---|---|---|
@@ -35,6 +35,10 @@ Rows up to 2026-10-30 are *backfilled, unverified*: copied from `testing/test-pl
 | 2026-11-19 | A | v0.1.2 | Bench check through the installed `unblob` command, one real file per format | All exit 0, outputs match their oracles |
 | 2026-11-25 | A | v0.2.0 | Release run 45529483286: journey on the wheel | 17 passed |
 | 2026-11-25 | A | v0.2.0 | Bench check through the installed `unblob` command, one real file per new format | All exit 0, chunk from the intended handler |
+| 2026-11-25 | A | v0.2.1 | Release run 45617195455: journey on the wheel | 17 passed |
+| 2026-11-25 | A | v0.2.1 | Bench check after reinstalling on the bench PC, one real file per handler through the installed `unblob` command | All exit 0, chunk from the intended handler; InstallShield set 51/51 MD5 |
+| 2026-12-11 | A | v0.2.2 | Release run 48918826439: journey on the wheel | 17 passed |
+| 2026-12-11 | A | v0.2.2 | Bench check after reinstalling on the bench PC, one real file per handler through the installed `unblob` command | 17/17 exit 0, chunk from the intended handler; InstallShield set 51/51 MD5 |
 
 ## Issues found by real-world testing
 *Backfilled, unverified.*
