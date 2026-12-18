@@ -43,11 +43,11 @@ jobs:
 
       - name: Unit and integration tiers on the newest unblob
         # TC-CON-01 asserts the tested version and TC-CON-02 builds its own
-        # 3.10 venv from the tested wheelhouse, so neither applies here.
+        # 3.11 venv from the tested wheelhouse, so neither applies here.
         run: >-
           .venv/bin/pytest -q tests/unit tests/integration
           --deselect tests/integration/test_constraints.py::test_tc_con_01_unblob_floor_and_tested_version
-          --deselect tests/integration/test_constraints.py::test_tc_con_02_suites_pass_under_3_10_and_3_14
+          --deselect tests/integration/test_constraints.py::test_tc_con_02_suites_pass_under_3_11_and_3_14
 
   hosted:
     if: github.repository != 'Ext745/unblob-installer-handlers-internal'

@@ -4,7 +4,7 @@ pygbl (zigpy/pygbl, Apache-2.0) is a test oracle only (§13d.1, §16.1): it
 runs in tests/fixtures/build.sh, in the dev image's /opt/tools-venv, and the
 files it writes are committed. The tests read those files and import only
 the constants and the pygbl-free helpers below, so they also run where pygbl
-is not installed (Python 3.10, TC-CON-02).
+is not installed (Python 3.11, TC-CON-02).
 
 Usage: /opt/tools-venv/bin/python tests/gbl_image.py <payload> <outdir>
 """

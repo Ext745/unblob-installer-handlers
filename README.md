@@ -33,10 +33,11 @@ space is a gap between files, and the base address is in each file name
 
 ## Requirements
 
-- Linux x86-64, CPython 3.10–3.14.
+- Linux x86-64, CPython 3.11–3.14 (v0.2.2 and earlier also run on 3.10).
 - unblob **26.6.4 or later**. Releases are tested with the version in
-  [`constraints.txt`](constraints.txt) (26.6.4); newer unblob releases are
-  tried weekly in CI.
+  [`constraints.txt`](constraints.txt) (26.11.26 from the next release;
+  v0.2.2 was tested with 26.6.4); newer unblob releases are tried weekly
+  in CI.
 - For the installer formats, these tools on `PATH`:
 
 | Command | Needed for | Version |

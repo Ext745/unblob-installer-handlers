@@ -1,7 +1,7 @@
 name: full suite
 
 # Every tier (unit, integration, real-file, journey, and TC-CON-02's re-run
-# under Python 3.10 and 3.14), about 22 minutes, started by hand before a gate
+# under Python 3.11 and 3.14), about 22 minutes, started by hand before a gate
 # check:  gh workflow run full.yml --ref main
 # Its JUnit report is kept as artifact junit-<sha>; plan statuses are recorded
 # from it (docs/Method/standards/testing.md, Recording results). Pushes get

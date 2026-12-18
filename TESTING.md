@@ -7,7 +7,7 @@ Code in this repo is verified by running it on real files and through the real `
 ## Test rigs
 | Rig | Hardware | Firmware / OS | Peripherals / setup | Notes |
 |---|---|---|---|---|
-| A | x86-64 Linux PC, project's self-hosted runner | Linux, Python 3.10 to 3.14, unblob 26.6.4 | Real-file store, external extractors | Runs every tier |
+| A | x86-64 Linux PC, project's self-hosted runner | Linux, Python 3.11 to 3.14, unblob 26.11.26 (26.6.4 until 2026-12-18) | Real-file store, external extractors | Runs every tier |
 | B | RP2040 B2, ESP32-S3, classic ESP32 on the Embedded AI Harness bench | Board builds | Flash and serial through the bench | Proves file provenance only |
 
 ## Soak / long-run log

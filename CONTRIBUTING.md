@@ -39,9 +39,9 @@ python3 -m venv .venv
 .venv/bin/pip install -c constraints.txt -e '.[dev]'
 ```
 
-This installs the tested unblob (`constraints.txt`, 26.6.4) and the pinned
-`pytest`, `ruff` and `pyright`. Supported Python versions are 3.10 to 3.14, so do not use
-features newer than 3.10, in tests too.
+This installs the tested unblob (`constraints.txt`, 26.11.26) and the pinned
+`pytest`, `ruff` and `pyright`. Supported Python versions are 3.11 to 3.14, so do not use
+features newer than 3.11, in tests too.
 
 ## Checks
 

@@ -12,6 +12,13 @@ specification, kept in the project's internal repository (not public).
 
 ## [Unreleased]
 
+### Changed
+
+- Tested with unblob 26.11.26 (`constraints.txt`); the package still
+  requires unblob 26.6.4 or later.
+- Requires Python 3.11 or later. unblob 26.11.26 dropped Python 3.10, which
+  reached end of life in October 2026.
+
 ## [0.2.2] — 2026-12-11
 
 ### Changed

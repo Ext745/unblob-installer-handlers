@@ -1,4 +1,4 @@
-# The project's one container: Python with unblob 26.6.4, the external
+# The project's one container: Python with unblob 26.11.26, the external
 # extractors (FSD §16.1), and the GitHub Actions runner every CI job runs on.
 # Ubuntu 26.04 matches the bench PC, whose firmware-re venv runs Python 3.14.
 # innoextract from upstream PR #210 at a pinned commit (FSD §16.1, C-04): the
@@ -44,23 +44,23 @@ RUN apt-get update \
 # pygbl (Apache-2.0) builds the GBL fixtures in tests/fixtures/build.sh (§13d).
 ARG SFEXTRACT_REV=33399fae02b0e462497bbcf75c51e24ccff15acc
 RUN python3 -m venv /opt/tools-venv \
- && /opt/tools-venv/bin/pip install --no-cache-dir 'unblob==26.6.4' \
+ && /opt/tools-venv/bin/pip install --no-cache-dir 'unblob==26.11.26' \
       "sfextract @ git+https://github.com/Ext745/sfextract@${SFEXTRACT_REV}" \
       'imgtool==2.5.0' 'intelhex==2.3.0' 'pygbl[lz4]==1.2.0'
 
-# CPython 3.10 for C-02's lower bound: Ubuntu 26.04 packages no 3.10, so a
+# CPython 3.11 for C-02's lower bound: Ubuntu 26.04 packages no 3.11, so a
 # pinned python-build-standalone build. TC-CON-02 builds a venv from it and
 # runs the unit and integration suites; the wheelhouse makes that install
 # offline. Never on PATH: handlers and the 3.14 suite do not see it.
-ARG PY310_BUILD=20261009
-ARG PY310_SHA256=1780de9ddda04e956d2a4a0ad09b7f5667d92f4f12cd0881ec939de5d542903f
-RUN curl -fsSL -o /tmp/py310.tgz \
-      "https://github.com/astral-sh/python-build-standalone/releases/download/${PY310_BUILD}/cpython-3.10.22%2B${PY310_BUILD}-x86_64-unknown-linux-gnu-install_only.tar.gz" \
- && echo "${PY310_SHA256}  /tmp/py310.tgz" | sha256sum -c - \
- && mkdir -p /opt/python3.10 && tar xzf /tmp/py310.tgz -C /opt/python3.10 --strip-components=1 \
- && rm /tmp/py310.tgz \
- && /opt/python3.10/bin/python3 -m pip wheel -q --no-cache-dir -w /opt/wheels-py310 \
-      'unblob==26.6.4' 'pytest==8.4.2' 'ruff==0.15.14' 'pyright==1.1.410' 'hatchling==1.27.0' 'editables==0.5'
+ARG PY311_BUILD=20261009
+ARG PY311_SHA256=035b0ccfe7f3d38ab3ddab505290d200c6a265b95fbd5fac76c358751d6bb6a8
+RUN curl -fsSL -o /tmp/py311.tgz \
+      "https://github.com/astral-sh/python-build-standalone/releases/download/${PY311_BUILD}/cpython-3.11.17%2B${PY311_BUILD}-x86_64-unknown-linux-gnu-install_only.tar.gz" \
+ && echo "${PY311_SHA256}  /tmp/py311.tgz" | sha256sum -c - \
+ && mkdir -p /opt/python3.11 && tar xzf /tmp/py311.tgz -C /opt/python3.11 --strip-components=1 \
+ && rm /tmp/py311.tgz \
+ && /opt/python3.11/bin/python3 -m pip wheel -q --no-cache-dir -w /opt/wheels-py311 \
+      'unblob==26.11.26' 'pytest==8.4.2' 'ruff==0.15.14' 'pyright==1.1.410' 'hatchling==1.27.0' 'editables==0.5'
 
 # Oracles for tests (FSD §16.1): dfu-util and avr-objcopy from Ubuntu (and
 # makensis, which builds the NSIS fixture),

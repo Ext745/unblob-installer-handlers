@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "unblob handlers for Windows installers and MCU firmware containers"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["unblob>=26.6.4"]   # tested version: constraints.txt (FSD C-01)
 authors = [{ name = "Ext745" }]
 keywords = ["unblob", "firmware", "extraction", "installer", "uf2", "intel-hex", "dfuse", "mcuboot", "installshield", "inno-setup", "setup-factory", "wix-burn"]
@@ -18,7 +18,6 @@ classifiers = [
   "Intended Audience :: Information Technology",
   "Operating System :: POSIX :: Linux",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -56,10 +55,10 @@ markers = [
   "journey: the standard run, one test per step (testing/test-plan.yaml JRN-*)",
 ]
 
-# FSD C-05: unblob 26.6.4's ruff and pyright configuration, copied unchanged
-# (onekey-sec/unblob@26.6.4 pyproject.toml), with first-party set to this package.
+# FSD C-05: unblob 26.11.26's ruff and pyright configuration, copied unchanged
+# (onekey-sec/unblob@26.11.26 pyproject.toml), with first-party set to this package.
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 extend-exclude = [".claude", "tools"]   # vendored harness skills and repo-kit tools, not this package
 
 [tool.ruff.lint]

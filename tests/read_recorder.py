@@ -13,7 +13,7 @@ find() is passed through unrecorded: its end argument is a search bound, not a
 read. Handlers that only use seek/read/tell or slicing are fully covered.
 A handler that passes the file to struct.unpack_from (the PE helpers) cannot
 take a ReadRecorder: a Python class gets the buffer protocol only from Python
-3.12 on, and the package supports 3.10. Test those with a plain File.
+3.12 on, and the package supports 3.11. Test those with a plain File.
 """
 
 from types import TracebackType

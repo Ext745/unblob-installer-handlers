@@ -2,7 +2,7 @@
 
 > `docs/Functionality/`, `docs/Method/`, `testing/` and `PLAN.md` are kept in the project's internal repository and are not in the public one. References to them here, and FSD section and requirement IDs, point there.
 
-**Updated:** 2026-12-11 · **Maturity:** `experimental` · **Visibility:** internal repo private; public copy `Ext745/unblob-installer-handlers` public since 2026-11-25
+**Updated:** 2026-12-18 · **Maturity:** `experimental` · **Visibility:** internal repo private; public copy `Ext745/unblob-installer-handlers` public since 2026-11-25
 
 ## Summary
 v0.2.2 is released (2026-12-11, tag on 3f24af8; the `installshield` change from the #1689 review), with sixteen handlers: eight for MCU firmware containers and eight for Windows installers. All 226 planned tests are recorded as passing: full suite 48907916494 at 657baa0 (460 passed, nothing skipped or xfailed), including TC-PE-05/06 (handler order with unblob PR #1255, merged 2026-12-11) and TC-CON-07. Release dry run 48902986711 at 657baa0: 17 journey steps passed on the 0.2.2 wheel. Ready-for-shipment checked by the agent, not independently. Release run 48918826439: verify 17 journey passed on the wheel, then release; copied to the public copy (Latest).
@@ -16,7 +16,7 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 - Boards prove where the firmware test files came from: RP2040, ESP32-S3 and classic ESP32 on 2026-10-24.
 
 ## Implemented, not hardware-tested
-- Nothing outstanding: v0.2.2 is released and bench-checked.
+- Since v0.2.2 (2026-12-18, decision 0011, FSD 0.30.0): tested unblob 26.6.4 → 26.11.26 and Python 3.10 dropped (C-02 is 3.11–3.14). No `src/` change. Waiting on the `full.yml` run for recorded evidence; the test and `.devcontainer/` changes go into the next TC-CON-12 addendum (human signs). Not bench-checked: the bench PC still runs v0.2.2.
 
 ## Known broken / limitations
 - The internal releases' sdists, v0.1.0 to v0.2.0, contain the internal records and the two board MACs. They stay internal; the public copy's releases carry only the wheels. Never attach them anywhere public.
@@ -27,10 +27,11 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 - None. (The unblob pin was loosened on 2026-11-25, decision 0008.)
 
 ## Next steps
-1. Watch the weekly `unblob latest` runs. When one is green on a newer unblob, bump the tested version (decision 0008). unblob 26.11.26 (2026-11-27) is out, and it doesn't contain #1255.
+1. Watch the weekly `unblob latest` runs. Before the next bump, check C-02 against the new release's `requires-python` and C-05's lint copy against its pyproject (`constraints.txt` comment; decision 0011). Now tested with unblob 26.11.26 (2026-12-18), which doesn't contain #1255.
 2. #1689: reply **posted 2026-12-18** (comment 7849327171) with the human's go-ahead; it leaves the door open (update the branch only if the maintainer still wants it upstream, otherwise close the PR). Wait for qkaiser's answer; don't push to the PR branch or close it without the human. Text and evidence: `docs/Method/project/upstream/pr1689-reply-draft.md`.
 
 ## Session log
+- 2026-12-18: **Tested unblob 26.11.26; Python 3.11–3.14** (change request by the human; FSD 0.30.0, decision 0011). Weekly runs green on 26.11.26 (49442307186: 368 passed), but 26.11.26 requires Python ≥ 3.11 and its ruff target is py311; the human chose to drop 3.10 (end of life) over testing two unblob versions, and kept 3.11 over a 3.14-only floor. Changed: `constraints.txt`, Dockerfile (tools venv and wheelhouse on 26.11.26; CPython 3.11.17 from python-build-standalone 20261009 replaces 3.10.22, sha256 from that release's SHA256SUMS), `requires-python >=3.11`, ruff `target-version` py311, lint copy `tests/data/unblob-26.11.26-lint.toml`, TC-CON-05 allowed differences, TC-CON-02 on 3.11 (renamed `..._3_11_and_3_14`; ci.yml and unblob-latest.yml deselects follow), capability `python-3.11`, FR-PKG-01/03 and FR-COM-06 name the tested unblob, README/manual/CONTRIBUTING/GOAL/TESTING rig row, CHANGELOG. Image rebuilt, container recreated (runner 223 online). Checked locally: plan_audit 0 findings; ruff, format and TC-CON-05 clean. Not tested on hardware. By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-18: **#1689 reply.** Before drafting, re-checked every claim: the six real v5 cabinets all carry `04 00 00 01` (so the suggested `05 00 00 00` pattern matches none); unshield 1.6.2 refuses unblob's `<start>-<end>.installshield` names; Realtek v21 `data1.cab` has descriptor size 0; the PR head ce0723f3's own handlers, run through unblob, claim the forged 101-byte blob (unshield segfaults on it) and leave `data3.cab` of a gapped set without any report; TC-ISC-06/10/12/13 pass on the plugin. The human read and approved the draft (2ddd29b); posted as comment 7849327171. No code or test-plan changes. Not tested on hardware. By: agent: Claude Opus 5.5 via Claude Code
 - 2026-12-11 (end of session): **Summary.** Recorded full suites 48898954202 (1732e26) and 48907916494 (657baa0), 226/226. The human signed TC-CON-12 addenda V (incl. the `installshield` SAFETY REVIEW) and W. Dev container image rebuilt. v0.2.2 released (tag 3f24af8, release run 48918826439), copied to the public copy, handed back (harness b70339f), reinstalled and bench-checked 17/17. Internal CI moved to the bench runner (decision 0010; no Actions minutes). `runner-loop.sh` signs the runner off on stop. Public copy synced (b26ebda).
   - **Not independent:** the ready-for-shipment and shipped gate checks for v0.2.2 were done by the agent.

@@ -21,9 +21,11 @@ is no separate tool to learn.
 
 ## 1. What you need
 
-- Linux x86-64 and CPython 3.10–3.14 (FSD C-02).
+- Linux x86-64 and CPython 3.11–3.14 (FSD C-02; v0.2.2 and earlier also run
+  on 3.10).
 - unblob **26.6.4 or later** (C-01). Releases are tested with the version in
-  `constraints.txt` (26.6.4). A newer unblob is tried weekly in CI but not
+  `constraints.txt` (26.11.26 from the next release; v0.2.2 was tested with
+  26.6.4). A newer unblob is tried weekly in CI but not
   verified on real files; if one misbehaves, install the tested version:
   `pip install -c constraints.txt <wheel>`, with `constraints.txt` from the
   release's tag.
