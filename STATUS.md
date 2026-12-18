@@ -27,6 +27,7 @@ A host-side plugin, so "real" here means real files on the project's runner. See
 - None. (The unblob pin was loosened on 2026-11-25, decision 0008.)
 
 ## Next steps
+0. **In flight (2026-12-18):** full suite 50361715020 at 9cba9d9 (started 18:33 UTC). If green: record statuses with `plan_status.py --commit 9cba9d9` from its `junit-9cba9d9` artifact, commit, push internal `main`, then `make publish` (human asked for all of it). If red: record nothing, push nothing, report the failures. TC-CON-12 addendum X (9353164, sign-off blank) waits for the human's signature; record TC-CON-12 in the plan only at the next release (human's choice).
 1. Watch the weekly `unblob latest` runs. Before the next bump, check C-02 against the new release's `requires-python` and C-05's lint copy against its pyproject (`constraints.txt` comment; decision 0011). Now tested with unblob 26.11.26 (2026-12-18), which doesn't contain #1255.
 2. #1689: reply **posted 2026-12-18** (comment 7849327171) with the human's go-ahead; it leaves the door open (update the branch only if the maintainer still wants it upstream, otherwise close the PR). Wait for qkaiser's answer; don't push to the PR branch or close it without the human. Text and evidence: `docs/Method/project/upstream/pr1689-reply-draft.md`.
 
